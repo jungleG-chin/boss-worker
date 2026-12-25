@@ -1,0 +1,11 @@
+{
+  "_说明": "跑批默认矩阵。命令行参数优先；改这里可以少敲参数。",
+  "tasks": null,
+  "modes": "none,advisory,authoritative",
+  "models": null,
+  "repeats": 3,
+  "max_iter": 5,
+  "temperature": 0.2,
+  "_temperature_为什么是0.2": "温度越高，同一个任务重复跑的结果差异越大。要证明'差异来自闸门权限而不是随机性'，就得先把随机性压住。日常聊天可以 0.7，出数据必须压低。",
+  "_成本公式": "总次数 = 任务数 × 组数 × 模型数 × 重复次数；先小规模试再放大。用 python 实验/cost_estimate.py 算钱。"
+}
