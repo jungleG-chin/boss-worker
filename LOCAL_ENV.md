@@ -20,8 +20,10 @@ cd /e/Code/WorkBuddy/boss-worker
 # 1. 零成本机制演示（mock + 客观校验闸门）
 python scripts/orchestrator.py --task "写一个 greeter.py，greet(name) 返回 'Hello, <name>!'，并配套 pytest" --workspace data/demo --mock --verify "python check.py"
 
-# 2. MCP 三工具 JSON-RPC 自测（initialize / tools/list / tools/call）
+# 2. MCP 协议自测（initialize / tools/list / tools/call 三工具注册）
 python scripts/_mcp_selftest.py
+# 实核结果：协议层 INIT/TOOLS/HEALTH 响应正常；tools/call 的真实模型响应需先启动本地 Ollama：
+#   set OLLAMA_MODELS=E:/models/开源/ && "E:\software\Ollama\ollama.exe" serve
 
 # 3. 刷新实例统计（当前账本 56 条，口径见 output/实例统计.md）
 python scripts/stats.py

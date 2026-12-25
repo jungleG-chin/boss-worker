@@ -2,11 +2,12 @@
 用二进制模式收发，避免 text 模式下按字符读与 Content-Length 字节数不一致导致挂死。
 """
 import json
+import os
 import subprocess
 import sys
 
 p = subprocess.Popen(
-    [sys.executable, "local_llm_mcp.py"],
+    [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "local_llm_mcp.py")],
     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
 )
 
