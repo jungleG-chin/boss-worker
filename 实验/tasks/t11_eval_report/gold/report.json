@@ -1,0 +1,10 @@
+{
+  "verdict": "REJECT",
+  "failed_metrics": [
+    "precision",
+    "recall"
+  ],
+  "recall": 0.5,
+  "precision": 0.5,
+  "tokens_used": 8500
+}

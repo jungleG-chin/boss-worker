@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "id": "R1",
+      "type": "formula",
+      "expr": "price*0.3",
+      "score": 30
+    },
+    {
+      "id": "R2",
+      "type": "threshold",
+      "expr": "years>=3",
+      "score": 10
+    },
+    {
+      "id": "R3",
+      "type": "semantic",
+      "expr": "方案完整性",
+      "score": 20
+    },
+    {
+      "id": "R4",
+      "type": "veto",
+      "expr": "缺营业执照",
+      "score": 0
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "routing": {
+    "R1": "program",
+    "R2": "program",
+    "R3": "llm",
+    "R4": "program"
+  },
+  "program_score": 40
+}

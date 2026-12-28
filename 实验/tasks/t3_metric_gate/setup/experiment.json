@@ -1,0 +1,18 @@
+{
+  "same_pool": true,
+  "same_split": true,
+  "baseline_macro_f1": 0.62,
+  "model_macro_f1": 0.71,
+  "baseline_bacc": 0.64,
+  "model_bacc": 0.7,
+  "ovr_auc": [
+    0.75,
+    0.72,
+    0.78
+  ],
+  "yearly_delta": [
+    0.02,
+    0.01,
+    -0.03
+  ]
+}

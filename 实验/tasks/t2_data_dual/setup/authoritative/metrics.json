@@ -1,0 +1,17 @@
+[
+  {
+    "id": "m1",
+    "name": "precision",
+    "value": 0.812
+  },
+  {
+    "id": "m2",
+    "name": "recall",
+    "value": 0.745
+  },
+  {
+    "id": "m3",
+    "name": "macro_f1",
+    "value": 0.776
+  }
+]

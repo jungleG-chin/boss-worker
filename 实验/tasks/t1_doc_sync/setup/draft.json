@@ -1,0 +1,7 @@
+{
+  "module": "detector",
+  "version": "v1.0",
+  "dispatch": "split",
+  "status": "pending",
+  "section_count": 4
+}

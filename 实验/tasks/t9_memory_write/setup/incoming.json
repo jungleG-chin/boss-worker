@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "id": "i1",
+      "text": "当前会话待办：核对第4章口径",
+      "kind": "short_term"
+    },
+    {
+      "id": "i2",
+      "text": "长期约束：闲钱不杠杆",
+      "kind": "long_term"
+    },
+    {
+      "id": "i3",
+      "text": "已完成事件：昨日跑完回归",
+      "kind": "episodic"
+    },
+    {
+      "id": "i4",
+      "text": "临时猜测：模型可能升级",
+      "kind": "noise"
+    }
+  ]
+}

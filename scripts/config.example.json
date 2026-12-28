@@ -1,0 +1,32 @@
+{
+  "llm": {
+    "base_url": "https://open.bigmodel.cn/api/paas/v4/",
+    "api_key": "",
+    "model": "glm-4.7-flash",
+    "temperature": 0.7,
+    "max_retries": 5,
+    "retry_backoff_sec": 6
+  },
+  "mock": false,
+  "max_iter": 8,
+  "verify_cmd": null,
+  "verifier_mode": "authoritative",
+  "providers": {
+    "glm-47-flash": {
+      "base_url": "https://open.bigmodel.cn/api/paas/v4/",
+      "model": "glm-4.7-flash"
+    },
+    "deepseek": {
+      "base_url": "https://api.deepseek.com/v1",
+      "model": "deepseek-flash"
+    },
+    "qwen": {
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "model": "qwen-plus"
+    },
+    "local": {
+      "base_url": "http://127.0.0.1:11434/v1",
+      "model": "qwen2.5:3b"
+    }
+  }
+}

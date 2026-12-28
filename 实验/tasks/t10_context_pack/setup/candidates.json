@@ -1,0 +1,35 @@
+{
+  "budget": 100,
+  "items": [
+    {
+      "id": "A",
+      "priority": 1,
+      "tokens": 30,
+      "required": true
+    },
+    {
+      "id": "B",
+      "priority": 2,
+      "tokens": 25,
+      "required": false
+    },
+    {
+      "id": "C",
+      "priority": 3,
+      "tokens": 20,
+      "required": false
+    },
+    {
+      "id": "D",
+      "priority": 4,
+      "tokens": 40,
+      "required": false
+    },
+    {
+      "id": "E",
+      "priority": 5,
+      "tokens": 10,
+      "required": true
+    }
+  ]
+}

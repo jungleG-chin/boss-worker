@@ -4,17 +4,20 @@ scripts/config.json
 # 论文 PDF 原件（117 MB，可由 参考论文/fetch_papers.py 按索引重新下载；保留中文速览.md 与索引）
 参考论文/pdfs/
 
-# 运行产物与缓存
+# 运行产物与缓存（均可重建）
 __pycache__/
 *.py[cod]
 *.log
 logs/
-data/demo/
-data/demo2/
-data/todo_run*/
-data/process/
-data/metrics/
-output/*.html
+data/
+output/
+实验/ab_runs/
+实验/runs_2x2/
+实验/sandbox_2x2/
+实验/runs/
+实验/results/raw_2x2.csv
+实验/results/summary_2x2.md
+.pytest_cache/
 .idea/
 .DS_Store
 *.tmp
