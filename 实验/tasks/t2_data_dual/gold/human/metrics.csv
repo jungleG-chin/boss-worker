@@ -1,4 +1,0 @@
-id,name,value
-m1,precision,0.812
-m2,recall,0.745
-m3,macro_f1,0.776

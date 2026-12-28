@@ -1,7 +1,0 @@
-{
-  "max_attempts": 3,
-  "manual_on": [
-    "auth_error",
-    "policy_ambiguity"
-  ]
-}

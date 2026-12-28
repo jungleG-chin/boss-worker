@@ -1,6 +1,6 @@
 """rag.py —— 检索增强生成（RAG）离线建索引 + BM25 Top-K 检索（纯标准库）。
 
-- build_index()：把 参考论文/中文速览.md 切块并预存 tf/df 到 data/rag_index.json
+- build_index()：把 examples/corpus.md（或 --source 指定的语料）切块并预存 tf/df 到 data/rag_index.json
 - retrieve()：BM25 打分取 Top-K，每条带 [来源: 文件名 | 标题]
 - 边界：不接 orchestrator.py、不装第三方依赖；注入由外部把 Top-K 拼进任务上下文。
 """
@@ -14,7 +14,7 @@ import re
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SOURCE = os.path.join(ROOT, "参考论文", "中文速览.md")
+SOURCE = os.path.join(ROOT, "examples", "corpus.md")
 INDEX_PATH = os.path.join(ROOT, "data", "rag_index.json")
 CHUNK_SIZE = 700
 OVERLAP = 50
@@ -131,13 +131,14 @@ def retrieve(query: str, top_k: int = 3, index: dict | None = None) -> list[dict
 def main() -> None:
     p = argparse.ArgumentParser(description="RAG 建索引 / BM25 检索（纯标准库）")
     p.add_argument("--build", action="store_true", help="切块并生成 data/rag_index.json")
+    p.add_argument("--source", default=SOURCE, help="语料文件，默认 examples/corpus.md")
     p.add_argument("--query", default=None, help="用 BM25 检索 Top-K 并打印带出处片段")
     p.add_argument("--top-k", type=int, default=3)
     p.add_argument("--size", type=int, default=CHUNK_SIZE)
     p.add_argument("--overlap", type=int, default=OVERLAP)
     args = p.parse_args()
     if args.build:
-        data = build_index(size=args.size, overlap=args.overlap)
+        data = build_index(source=args.source, size=args.size, overlap=args.overlap)
         first = data["chunks"][0]
         print(f"[rag] source: {data['source_file']}")
         print(f"[rag] chunks: {data['chunk_count']} (size={data['chunk_size']}, overlap={data['overlap']})")
