@@ -35,6 +35,7 @@ from worker import run as worker_run
 from boss import run as boss_run
 from verifier import run as verify_run
 from clarify import run as clarify_run
+from rag import INDEX_PATH, retrieve
 from prompts import WORKER_SYS, BOSS_SYS, CLARIFY_SYS
 
 RUN_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -50,6 +51,23 @@ def apply_files(workspace, files):
             f.write(content)
         written.append(rel)
     return written
+
+
+def build_rag_context(task: str, top_k: int = 3) -> str:
+    """检索 BM25 Top-K 并拼成带出处的任务上下文；未建索引时降级为空串，不让主循环崩。"""
+    if not os.path.exists(INDEX_PATH):
+        print("[rag] 未找到检索索引，跳过注入（先执行 python scripts/rag.py --build）")
+        return ""
+    hits = retrieve(task, top_k=top_k)
+    if not hits:
+        print(f"[rag] 无命中片段，跳过注入 top_k={top_k}")
+        return ""
+    lines = [f"\n\n[RAG 参考语料（BM25 Top-{top_k}，回答须按出处标注引用）]"]
+    for i, h in enumerate(hits, 1):
+        lines.append(f"{i}. {h['citation']}\n{h['text']}")
+    lines.append("[/RAG 参考语料]")
+    print(f"[rag] injected top_k={top_k} hits={len(hits)}")
+    return "\n".join(lines)
 
 
 def read_user_input(prompt):
@@ -248,6 +266,7 @@ def main():
 
     # ---- trace: 写入初始 system prompts ----
     if trace:
+        os.makedirs(os.path.dirname(dialogue_path), exist_ok=True)
         with open(dialogue_path, "w", encoding="utf-8") as f:
             f.write("# Boss-Worker 协作过程追踪（完整 Prompt 记录）\n\n")
             f.write("> 本文件记录双 agent 协作的每一轮**完整提示词**（system + user + reply），\n")
@@ -295,6 +314,9 @@ def main():
         else:
             print("[clarify] 未获得 PROCEED，按现有信息继续")
 
+    # RAG 检索在澄清定稿后做一次，供 Worker 每轮复用（不逐轮重复拼接，避免上下文膨胀）
+    rag_block = build_rag_context(task, top_k=3)
+
     boss_next = ""
     grants = set()
     final = None
@@ -312,8 +334,10 @@ def main():
             metrics.set("first_round_snapshot_chars", len(snapshot))
         metrics.set("last_round_snapshot_chars", len(snapshot))
         print(f"[ctx] worker 快照 {len(snapshot)} 字符（{'全量基线' if i == 1 else '增量'}）")
+        # 把 Top-3 带出处片段拼进 Worker 任务上下文（Boss 评审基线保持不变）
+        worker_task = task + rag_block
         files, wmsg, actions, wraw, wuser = worker_run(
-            task, snapshot, boss_next, cfg, mock=mock, iteration=i, grants=grants
+            worker_task, snapshot, boss_next, cfg, mock=mock, iteration=i, grants=grants
         )
         written = apply_files(workspace, files)
         print(f"[worker] wrote {len(written)} file(s): {written}")

@@ -58,12 +58,13 @@ python scripts/orchestrator.py --task "写一个 greeter.py，greet(name) 返回
 ```
 [rag] chunks: 5 (size=700, overlap=50)
 [clarify] round=1 verdict=PROCEED
+[rag] injected top_k=3 hits=2
 [worker] wrote 2 file(s)
 [verifier] passed=True rc=0
 [boss] verdict=DONE
 ```
 
-要用自己的知识库建索引，加 `--source <你的语料.md>` 即可。若免费档高峰返回 `HTTP Error 429` / `code=1305`，错峰重试，或换 `config.json` 中其他 OpenAI 兼容供应商；仅验证代码通路不验证模型能力时可在命令末尾加 `--mock`。
+主循环在需求澄清后自动调用 `retrieve(task, top_k=3)`，把带出处的 Top-3 片段拼进 Worker 任务上下文；未建索引时打印提示并跳过注入，不会中断运行。要用自己的知识库建索引，加 `--source <你的语料.md>` 即可。若免费档高峰返回 `HTTP Error 429` / `code=1305`，错峰重试，或换 `config.json` 中其他 OpenAI 兼容供应商；仅验证代码通路不验证模型能力时可在命令末尾加 `--mock`。
 
 ---
 
